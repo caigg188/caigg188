@@ -1,0 +1,65 @@
+name: Refresh profile
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-refresh-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    if: github.repository == 'caigg188/caigg188' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COUNT_LINES: ${{ secrets.PROFILE_CODE_READ_TOKEN != '' }}
+    steps:
+      - name: Fetch profile repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Only cache the pinned public counter. All source snapshots are temporary.
+      - name: Cache the public cloc tool
+        if: env.COUNT_LINES == 'true'
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/profile-cloc/cloc-2.12.pl
+          key: profile-cloc-2.12-621592d34f83
+
+      - name: Refresh the aggregate if private reads are configured
+        if: env.COUNT_LINES == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_CODE_READ_TOKEN }}
+          PROFILE_CLOC_CACHE: ${{ runner.temp }}/profile-cloc
+          TMPDIR: ${{ runner.temp }}
+        run: |
+          unset GH_DEBUG DEBUG
+          python3 -B tools/count_lines.py || echo "::warning::Using the previous code total."
+
+      # The default token is sufficient for all remaining steps.
+      - name: Read public statistics and render both layouts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B tools/refresh.py
+
+      - name: Commit updated profile assets
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -u -- README.md README.zh-CN.md assets/desk.svg assets/desk-compact.svg
+          git add -u -- tools/code-lines.txt assets/{ldstatuspro,store,harbor,book,pavilo,signal,usage,vback}-{en,zh}{,-m}.svg
+          if git diff --cached --quiet; then
+            echo "The profile is already current."
+            exit 0
+          fi
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh GitHub profile statistics"
+          git push origin "HEAD:refs/heads/$BRANCH"

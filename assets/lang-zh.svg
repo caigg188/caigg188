@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="84" height="31" viewBox="0 0 84 31" role="img"><title>English</title>
+<style>
+.title{fill:#162F32}.desc{fill:#465D60}.accent{color:#087D71}.dim{color:#5D777B}.hint{fill:#4c666a}.line{stroke:#d4e0df}.faint{fill:#edf5f3}.num{fill:#66817f}.violet{color:#8257c0}
+@media(prefers-color-scheme:dark){
+.title{fill:#EAF7F6}.desc{fill:#B8CACF}.accent{color:#66ddbf}.dim{color:#8faeaf}.hint{fill:#B5CCCE}.line{stroke:#2a3b43}.faint{fill:#1A2E33}.num{fill:#95b9b9}.violet{color:#c7a7ff}}
+</style><g class="dim" transform="translate(1 6) scale(0.77)" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.4"/><path d="M3 12H21M12 2.7C6.8 7.6 6.8 16.4 12 21.3C17.2 16.4 17.2 7.6 12 2.7Z"/></g><text x="24" y="21" font-size="13.8" font-weight="530" class="hint" font-family="system-ui,-apple-system,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" letter-spacing="-0.15" text-anchor="start">English</text>
+</svg>

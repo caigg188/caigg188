@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="119" height="31" viewBox="0 0 119 31" role="img"><title>精选项目</title>
+<style>
+.title{fill:#162F32}.desc{fill:#465D60}.accent{color:#087D71}.dim{color:#5D777B}.hint{fill:#4c666a}.line{stroke:#d4e0df}.faint{fill:#edf5f3}.num{fill:#66817f}.violet{color:#8257c0}
+@media(prefers-color-scheme:dark){
+.title{fill:#EAF7F6}.desc{fill:#B8CACF}.accent{color:#66ddbf}.dim{color:#8faeaf}.hint{fill:#B5CCCE}.line{stroke:#2a3b43}.faint{fill:#1A2E33}.num{fill:#95b9b9}.violet{color:#c7a7ff}}
+</style><g class="accent" transform="translate(5 5) scale(0.88)" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="8" height="8" rx="2"/><rect x="14" y="2" width="8" height="8" rx="2"/><rect x="2" y="14" width="8" height="8" rx="2"/><rect x="14" y="14" width="8" height="8" rx="2" fill="currentColor"/></g><text x="36" y="23" font-size="19.6" font-weight="680" class="title" font-family="system-ui,-apple-system,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" letter-spacing="-0.44" text-anchor="start">精选项目</text>
+</svg>

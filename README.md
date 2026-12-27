@@ -1,84 +1,37 @@
-<h1 align="center">⚡ Jacky</h1>
-
 <p align="center">
-<img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&size=26&duration=3500&color=00F7FF&center=true&vCenter=true&width=750&lines=Open+Source+Developer;Full+Stack+Engineer;Building+Tools+For+The+Internet" />
+  <picture><source media="(max-width: 678px), (min-width: 768px) and (max-width: 1020px)" srcset="./assets/desk-compact.svg"><img src="./assets/desk.svg" alt="JackyCC · AI-native full-stack engineer · Codex + DSH · Technology improves lives. Technology changes the world. — 1,452 stars · 85 forks · 65 releases · 61 merged public PRs · 1.11M lines of code · 917 release downloads · 1,351 contributions over 52 weeks through 2026-12-26 · 154 active days · longest streak of 18 days · most contributions on Saturdays · Pixel cat SHIPPED"></picture>
+</p>
+
+<p align="right">
+  <img align="left" src="./assets/projects-en.svg" alt="Projects">
+  <a href="./README.zh-CN.md"><img src="./assets/lang-en.svg" alt="简体中文"></a>
 </p>
 
 <p align="center">
-<img src="https://komarev.com/ghpvc/?username=caigg188&label=Profile%20views&color=00F7FF&style=flat"/>
-<img src="https://img.shields.io/github/followers/caigg188?style=flat&color=00F7FF"/>
-<img src="https://img.shields.io/github/stars/caigg188?style=flat&color=00F7FF"/>
+  <a href="https://github.com/caigg188/LDStatusPro"><picture><source media="(min-width: 1158px) and (max-width: 1264px), (max-width: 495px), (min-width: 768px) and (max-width: 787px)" srcset="./assets/ldstatuspro-en-m.svg"><img src="./assets/ldstatuspro-en.svg" alt="LDStatusPro · Community stats and tools for LinuxDo and IDCFlare in one plugin. · ★ 1,317"></picture></a>
+  <a href="https://ldcstore.com/"><picture><source media="(min-width: 1158px) and (max-width: 1264px), (max-width: 495px), (min-width: 768px) and (max-width: 787px)" srcset="./assets/store-en-m.svg"><img src="./assets/store-en.svg" alt="LD Store · Exchange LinuxDo credits for digital goods or services. · ★ 1,317 (shared with LDStatusPro)"></picture></a>
+  <a href="https://github.com/caigg188/littleLBook"><picture><source media="(min-width: 1158px) and (max-width: 1264px), (max-width: 495px), (min-width: 768px) and (max-width: 787px)" srcset="./assets/book-en-m.svg"><img src="./assets/book-en.svg" alt="littleLBook · Browse LinuxDo in a visual feed with auto-generated post covers. · ★ 55"></picture></a>
+  <a href="https://github.com/caigg188/batteryharbor"><picture><source media="(min-width: 1158px) and (max-width: 1264px), (max-width: 495px), (min-width: 768px) and (max-width: 787px)" srcset="./assets/harbor-en-m.svg"><img src="./assets/harbor-en.svg" alt="BatteryHarbor · Track accessory charge on Mac with alerts and battery life estimates. · ★ 46"></picture></a>
+  <a href="https://github.com/caigg188/vback"><picture><source media="(min-width: 1158px) and (max-width: 1264px), (max-width: 495px), (min-width: 768px) and (max-width: 787px)" srcset="./assets/vback-en-m.svg"><img src="./assets/vback-en.svg" alt="vback · Schedule server backups to S3 and restore files on demand. · ★ 27"></picture></a>
+  <a href="https://github.com/caigg188/Pavilo"><picture><source media="(min-width: 1158px) and (max-width: 1264px), (max-width: 495px), (min-width: 768px) and (max-width: 787px)" srcset="./assets/pavilo-en-m.svg"><img src="./assets/pavilo-en.svg" alt="Pavilo · Start a chat room in one command. Use it in a browser or embed it. · ★ 5"></picture></a>
+  <a href="https://github.com/caigg188/magpie-page-usage-plus"><picture><source media="(min-width: 1158px) and (max-width: 1264px), (max-width: 495px), (min-width: 768px) and (max-width: 787px)" srcset="./assets/usage-en-m.svg"><img src="./assets/usage-en.svg" alt="Usage Plus · Track tokens, costs, and balances across AI providers and accounts. · ★ 1"></picture></a>
+  <a href="https://github.com/caigg188/signalloft"><picture><source media="(min-width: 1158px) and (max-width: 1264px), (max-width: 495px), (min-width: 768px) and (max-width: 787px)" srcset="./assets/signal-en-m.svg"><img src="./assets/signal-en.svg" alt="SignalLoft · Your Mac network hub for subscriptions, traffic, and routes. · ★ 0"></picture></a>
 </p>
 
----
-
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00F7FF,100:007CF0&height=160&section=header&text=Welcome%20To%20My%20Github&fontSize=40&fontColor=ffffff"/>
+<p>
+  <img src="./assets/tools-en.svg" alt="Toolkit">
 </p>
 
----
-
-# 🧊 3D Contribution Stats
-
 <p align="center">
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=caigg188&theme=tokyonight"/>
+  <picture><source media="(max-width: 1120px) and (prefers-reduced-motion: reduce)" srcset="./assets/toolkit-m-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/toolkit-still.svg"><source media="(max-width: 1120px)" srcset="./assets/toolkit-m.svg"><img src="./assets/toolkit.svg" alt="Codex · DSH (DeepSeek Harness) · Python · TypeScript · JavaScript · Vue · Swift · Go · Node.js · Docker · Claude Code · Hermes · MCP · React · Tailwind CSS · Vite · GSAP · Fastify · PostgreSQL · Redis · Cloudflare · Grafana · LangChain · LangGraph · Hugging Face · SwiftUI · Astro · Preact · Pinia · Lucide · Hono · Drizzle · SQLite · Zod · Prometheus · OpenTelemetry · Caddy · NGINX · Linux · GitHub Actions · Git · npm · Vitest · ESLint · Prettier · FFmpeg · Telegram · Xcode · PWA · esbuild"></picture>
 </p>
 
----
-
-
-# 🐍 Contribution Snake
-
-<p align="center">
-<img src="https://raw.githubusercontent.com/Platane/snk/output/github-contribution-grid-snake-dark.svg"/>
+<p>
+  <img src="./assets/prs-en.svg" alt="Merged PRs">
 </p>
 
----
-# 🧠 About Me
-
-```bash
-> whoami
-
-Name: Jacky
-Role: Full Stack Engineer
-Stack:
-Python / JavaScript / Vue / ...
-
-Mission:
-Build tools that make the internet better.
-```
-
----
-
-# ⚙️ Tech Stack
-
 <p align="center">
-<img src="https://skillicons.dev/icons?i=python,js,ts,vue,nodejs,html,css,java,c,docker,linux,bash,git,github,vscode&perline=6"/>
-</p>
----
-
-
-# 🌍 Connect
-
-<p align="center">
-
-<a href="https://github.com/caigg188">
-<img src="https://img.shields.io/badge/GitHub-000?style=for-the-badge&logo=github&logoColor=white"/>
-</a>
-
-</p>
-
----
-
-# ⚡ Fun Fact
-
-```
-I build tools that I wish existed.
-Sometimes they accidentally become popular.
-```
-
----
-
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00F7FF,100:007CF0&height=120&section=footer"/>
+  <a href="https://github.com/magpie-community/plugins/pull/2661"><picture><source media="(min-width: 520px) and (max-width: 1157px)" srcset="./assets/merged-1-en-row.svg"><source media="(min-width: 1158px) and (max-width: 1252px)" srcset="./assets/merged-1-en-mid.svg"><img src="./assets/merged-1-en.svg" alt="Magpie · Usage Plus plugin"></picture></a>
+  <a href="https://github.com/chen-zeong/DTV/pull/27"><picture><source media="(min-width: 520px) and (max-width: 1157px)" srcset="./assets/merged-2-en-row.svg"><source media="(min-width: 1158px) and (max-width: 1252px)" srcset="./assets/merged-2-en-mid.svg"><img src="./assets/merged-2-en.svg" alt="DTV · Follow groups"></picture></a>
+  <a href="https://github.com/chen-zeong/DTV/pull/83"><picture><source media="(min-width: 520px) and (max-width: 1157px)" srcset="./assets/merged-3-en-row.svg"><source media="(min-width: 1158px) and (max-width: 1252px)" srcset="./assets/merged-3-en-mid.svg"><img src="./assets/merged-3-en.svg" alt="DTV · Desktop settings transfer"></picture></a>
 </p>
