@@ -32,17 +32,6 @@
 </p>
 
 <p>
-  <img src="./assets/tools-zh.svg" alt="常用工具">
-</p>
-
-<p align="center">
-  <kbd><a href="https://github.com/openai/codex" title="Codex · GitHub"><img width="20%" src="./assets/key-codex.svg" alt="Codex"></a><a href="https://github.com/deepseek-ai/deepseek-harness" title="DSH · DeepSeek Harness · GitHub"><img width="20%" src="./assets/key-dsh.svg" alt="DSH · DeepSeek Harness"></a><a href="https://www.python.org/" title="Python · python.org"><img width="20%" src="./assets/key-python.svg" alt="Python"></a><a href="https://www.typescriptlang.org/" title="TypeScript · typescriptlang.org"><img width="20%" src="./assets/key-ts.svg" alt="TypeScript"></a><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript · MDN"><img width="20%" src="./assets/key-js.svg" alt="JavaScript"></a></kbd>
-&ensp;
-  <kbd><a href="https://vuejs.org/" title="Vue · vuejs.org"><img width="20%" src="./assets/key-vue.svg" alt="Vue"></a><a href="https://www.swift.org/" title="Swift · swift.org"><img width="20%" src="./assets/key-swift.svg" alt="Swift"></a><a href="https://go.dev/" title="Go · go.dev"><img width="20%" src="./assets/key-go.svg" alt="Go"></a><a href="https://nodejs.org/" title="Node.js · nodejs.org"><img width="20%" src="./assets/key-node.svg" alt="Node.js"></a><a href="https://www.docker.com/" title="Docker · docker.com"><img width="20%" src="./assets/key-docker.svg" alt="Docker"></a></kbd><br>
-  <picture><source media="(max-width: 1120px) and (prefers-reduced-motion: reduce)" srcset="./assets/toolkit-m-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/toolkit-still.svg"><source media="(max-width: 1120px)" srcset="./assets/toolkit-m.svg"><img src="./assets/toolkit.svg" alt="Claude Code · Hermes · MCP · React · Tailwind CSS · Vite · GSAP · Fastify · PostgreSQL · Redis · Cloudflare · Grafana · LangChain · LangGraph · Hugging Face · SwiftUI · Astro · Preact · Pinia · Lucide · Hono · Drizzle · SQLite · Zod · Prometheus · OpenTelemetry · Caddy · NGINX · Linux · GitHub Actions · Git · npm · Vitest · ESLint · Prettier · FFmpeg · Telegram · Xcode · PWA · esbuild"></picture>
-</p>
-
-<p>
   <img src="./assets/prs-zh.svg" alt="开源贡献">
 </p>
 
@@ -51,3 +40,25 @@
   <a href="https://github.com/chen-zeong/DTV/pull/27" title="查看已合并的 PR #27 · DTV · 关注分组"><picture><source media="(min-width: 520px) and (max-width: 1157px)" srcset="./assets/merged-2-zh-row.svg"><source media="(min-width: 1158px) and (max-width: 1252px)" srcset="./assets/merged-2-zh-mid.svg"><img src="./assets/merged-2-zh.svg" alt="DTV · 关注分组"></picture></a>
   <a href="https://github.com/chen-zeong/DTV/pull/83" title="查看已合并的 PR #83 · DTV · 桌面配置导入导出"><picture><source media="(min-width: 520px) and (max-width: 1157px)" srcset="./assets/merged-3-zh-row.svg"><source media="(min-width: 1158px) and (max-width: 1252px)" srcset="./assets/merged-3-zh-mid.svg"><img src="./assets/merged-3-zh.svg" alt="DTV · 桌面配置导入导出"></picture></a>
 </p>
+
+<p>
+  <img src="./assets/tools-zh.svg" alt="常用工具">
+</p>
+
+<p align="center">
+  <kbd><a href="https://github.com/openai/codex" title="Codex · GitHub"><img width="20%" src="./assets/key-codex.svg" alt="Codex"></a><a href="https://github.com/deepseek-ai/deepseek-harness" title="DSH · DeepSeek Harness · GitHub"><img width="20%" src="./assets/key-dsh.svg" alt="DSH · DeepSeek Harness"></a><a href="https://www.python.org/" title="Python · python.org"><img width="20%" src="./assets/key-python.svg" alt="Python"></a><a href="https://www.typescriptlang.org/" title="TypeScript · typescriptlang.org"><img width="20%" src="./assets/key-ts.svg" alt="TypeScript"></a><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript · MDN"><img width="20%" src="./assets/key-js.svg" alt="JavaScript"></a></kbd>
+&ensp;
+  <kbd><a href="https://vuejs.org/" title="Vue · vuejs.org"><img width="20%" src="./assets/key-vue.svg" alt="Vue"></a><a href="https://www.swift.org/" title="Swift · swift.org"><img width="20%" src="./assets/key-swift.svg" alt="Swift"></a><a href="https://go.dev/" title="Go · go.dev"><img width="20%" src="./assets/key-go.svg" alt="Go"></a><a href="https://nodejs.org/" title="Node.js · nodejs.org"><img width="20%" src="./assets/key-node.svg" alt="Node.js"></a><a href="https://www.docker.com/" title="Docker · docker.com"><img width="20%" src="./assets/key-docker.svg" alt="Docker"></a></kbd><br>
+</p>
+
+<details>
+<summary>开发统计与更多工具</summary>
+
+<p align="center">
+  <picture><source media="(max-width: 743px), (min-width: 768px) and (max-width: 1150px)" srcset="./assets/activity-compact.svg"><img src="./assets/activity.svg" alt="项目发布、下载和活跃情况"></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(max-width: 1120px) and (prefers-reduced-motion: reduce)" srcset="./assets/toolkit-m-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/toolkit-still.svg"><source media="(max-width: 1120px)" srcset="./assets/toolkit-m.svg"><img src="./assets/toolkit.svg" alt="Claude Code · Hermes · MCP · React · Tailwind CSS · Vite · GSAP · Fastify · PostgreSQL · Redis · Cloudflare · Grafana · LangChain · LangGraph · Hugging Face · SwiftUI · Astro · Preact · Pinia · Lucide · Hono · Drizzle · SQLite · Zod · Prometheus · OpenTelemetry · Caddy · NGINX · Linux · GitHub Actions · Git · npm · Vitest · ESLint · Prettier · FFmpeg · Telegram · Xcode · PWA · esbuild"></picture>
+</p>
+</details>

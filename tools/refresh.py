@@ -374,131 +374,122 @@ def label(x, y, t, size, color="#f3fcf9", weight=500, anchor="start", extra=""):
 
 
 def stats(v, mobile):
-    top = 238 if mobile else 253
     weeks = v["weeks"]
     if len(weeks) != 52 or min(weeks) < 0:
         raise ValueError("Expected 52 weekly totals")
-    g = [
-        '<g font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" style="font-variant-numeric:tabular-nums">'
+    top = 222 if mobile else 258
+    width = 398 if mobile else 846
+    height = 166 if mobile else 100
+    s = [
+        '<g font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" style="font-variant-numeric:tabular-nums">',
+        f'<rect x="0" y="{top}" width="{width}" height="{height}" fill="#08171d" opacity=".79"/>',
+        f'<path d="M0 {top}h{width}" fill="none" stroke="#b3dad3" opacity=".19"/>',
     ]
-    centers = [52, 129, 192, 263, 349] if mobile else [74, 172, 255, 346, 455]
-    y = top + (35 if mobile else 47)
-    for i, ((title, (color, icon)), x) in enumerate(zip(SYMBOLS.items(), centers)):
-        key = {"Merged PRs": "merged", "Lines of code": "lines"}.get(title, title.lower())
-        val = v[key] if key == "lines" else f"{v[key]:,}"
-        size = (18.4 if mobile else 22) if len(val) <= 5 else 16
-        scale = 0.66 if mobile else 0.81
-        start = round(
-            x
-            - (
-                sum(0.27 if c in ",." else 0.83 if c == "M" else 0.612 for c in val) * size
-                + 24 * scale
-                + 7
-            )
-            / 2,
-            1,
+    centers = (64, 191, 326) if mobile else (91, 235, 391)
+    metrics = (
+        ("Stars", f"{v['stars']:,}"),
+        ("Merged PRs", f"{v['merged']:,}"),
+        ("Lines of code", v["lines"]),
+    )
+    for center, (title, value) in zip(centers, metrics):
+        color, icon = SYMBOLS[title]
+        size = (20.8 if mobile else 23.8) if len(value) <= 5 else (16.5 if mobile else 19)
+        scale = 0.76 if mobile else 0.88
+        y = top + (33 if mobile else 45)
+        advance = sum(0.29 if c in ",." else 0.88 if c == "M" else 0.62 for c in value) * size
+        gap = 7.5
+        x = center - (advance + scale * 24 + gap) / 2
+        s.append(
+            f'<g transform="translate({x:.2f} {y - 12 * scale - 0.365 * size:.2f}) scale({scale})" fill="none" '
+            f'stroke="{color}" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">{icon}</g>'
         )
-        g.append(
-            f'<g transform="translate({start} {y - size * 0.37 - 12 * scale:.1f}) scale({scale})" stroke="{color}" fill="none" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">{icon}</g>'
-        )
-        g.append(
+        s.append(
             label(
-                round(start + 24 * scale + 7, 1),
+                round(x + scale * 24 + gap, 2),
                 y,
-                val,
+                value,
                 size,
-                weight=650,
-                extra='letter-spacing="-.55"',
+                weight=635,
+                extra='letter-spacing="-.46"',
             )
         )
-        g.append(label(x, y + 22, title, 11.9 if mobile else 13, "#aac1c4", 500, "middle"))
-        if i + 1 < len(centers):
-            g.append(
-                f'<path d="M{(x + centers[i + 1]) / 2 + (6 if i == 0 else -4 if i == 3 else 0)} {y - 16}v35" stroke="#c0e9e7" opacity=".13"/>'
-            )
+        s.append(label(center, y + 22, title, 13.7, "#afc7c9", 480, "middle"))
     if mobile:
-        g.append(f'<path d="M22 {top + 75}h354" stroke="#a3ded7" opacity=".17"/>')
-        x, w, y = 22, 354, top + 105
+        x, w, baseline = 24, 350, top + 147
+        s.append(f'<path d="M24 {top + 72}h350" stroke="#afd9d6" opacity=".14"/>')
     else:
-        g.append(f'<path d="M520 {top + 19}v65" stroke="#c0e9e7" opacity=".2"/>')
-        x, w, y = 543, 277, top + 35
-    g.append(
+        x, w, baseline = 517, 284, top + 79
+        s.append(f'<path d="M484 {top + 22}v56" stroke="#afd9d6" opacity=".18"/>')
+    y = baseline - 43
+    s.append(
         label(
             x,
             y,
-            f'{sum(weeks):,} <tspan font-size="14" fill="#bee0d9" font-weight="500">contributions</tspan>',
+            f'{sum(weeks):,}<tspan dx="6" font-size="13.6" font-weight="475" fill="#b9d8d4">contributions</tspan>',
             17,
-            weight=650,
+            weight=625,
         )
     )
-    g.append(
+    s.append(
         label(
             x + w,
             y,
             "52 WEEKS",
-            11.4,
-            "#98b7bb",
+            11.1,
+            "#92b6b8",
             550,
             "end",
-            'font-family="ui-monospace,Menlo,Consolas,monospace" letter-spacing="1.1"',
+            'font-family="ui-monospace,Menlo,monospace" letter-spacing="1.25"',
         )
     )
-    g.append(
-        f'<linearGradient id="levels" gradientUnits="userSpaceOnUse" x1="0" y1="{y + 44}" x2="0" y2="{y + 9}"><stop stop-color="#2e9f93"/><stop offset=".6" stop-color="#62efc6"/><stop offset="1" stop-color="#c0ffe2"/></linearGradient>'
+    s.append(
+        f'<linearGradient id="levels" gradientUnits="userSpaceOnUse" x1="0" y1="{baseline}" x2="0" y2="{baseline - 32}">'
+        '<stop stop-color="#2ba796"/><stop offset=".62" stop-color="#64e8c4"/><stop offset="1" stop-color="#c1ffe8"/></linearGradient>'
     )
-    step = w / len(weeks)
+    step = w / 52
+    peak = max(1, max(weeks))
     for i, num in enumerate(weeks):
-        h = round(max(2, num * 35 / max(1, max(weeks))), 2)
-        color = "url(#levels)" if num else "#345659"
-        g.append(
-            f'<rect x="{x + step * i:.2f}" y="{y + 43 - h:.2f}" width="{step - 1.82:.2f}" height="{h}" rx="1.35" fill="{color}"/>'
+        h = round(max(2, num * 32 / peak), 2)
+        fill = "url(#levels)" if num else "#345659"
+        s.append(
+            f'<rect x="{x + i * step:.2f}" y="{baseline - h:.2f}" width="{step * 0.63:.2f}" height="{h}" rx="1.5" fill="{fill}"/>'
         )
-    return "".join(g) + extra(v, mobile) + "</g>"
+    return "".join(s) + "</g>"
 
 
 DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 DAYS_ZH = ("周一", "周二", "周三", "周四", "周五", "周六", "周日")
 
 
-def extra(v, mobile):
-    most = (
-        "Most active on " + DAYS[v["weekday"]][:3]
-        if v["weekday"] is not None
-        else ("Tied peak days" if v["active"] else "No active days")
-    )
-    items = [
+def activity(v, mobile):
+    w, h = (398, 144) if mobile else (846, 92)
+    pad = 18 if mobile else 28
+    body = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">',
+        "<title>GitHub · More stats</title><desc>" + summary(v) + "</desc>",
         (
-            "#89CEFF",
-            '<path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/>',
-            f"{v['downloads']:,} downloads",
+            "<style>text{fill:#182e34;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}.hint{fill:#50666c}.base{fill:#f5f8f9}.zero{fill:#bececc}"
+            "@media(prefers-color-scheme:dark){text{fill:#e6f2f2}.hint{fill:#adc1c0}.base{fill:#151f27}.zero{fill:#31504f}}</style>"
         ),
-        (
-            "#6CE6C8",
-            '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v5m10-5v5M3 10h18m-12 5 2 2 4-4"/>',
-            f"{v['active']} active days",
-        ),
-        (
-            "#FFA86D",
-            '<path d="M12 2c1 6-6 8-5 12-2-1-2-3-2-3C1 25 23 25 20 12a16 16 0 0 0-3-5c0 3-1 4-2 4 0-4-1-7-3-9Z"/>',
-            f"{v['streak']}-day best streak",
-        ),
-        (
-            "#F6D28B",
-            '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>',
-            most,
-        ),
+        f'<rect width="{w}" height="{h}" rx="15" class="base"/>',
     ]
-    g = [
-        f'<path d="M{22 if mobile else 34} {403 if mobile else 351}h{354 if mobile else 778}" stroke="#afd7cf" opacity=".15"/>'
+    values = [
+        (f"{v['forks']:,}", "Forks"),
+        (f"{v['releases']:,}", "Releases"),
+        (f"{v['downloads']:,}", "Downloads"),
+        (v["active"], "Active days"),
+        (str(v["streak"]) + " d", "Best streak"),
+        (DAYS[v["weekday"]][:3] if v["weekday"] is not None else "—", "Peak day"),
     ]
-    for i, (color, body, caption) in enumerate(items):
-        x = (24, 214, 24, 214)[i] if mobile else (42, 248, 446, 648)[i]
-        y = (432 if i < 2 else 461) if mobile else 382
-        g.append(
-            f'<g transform="translate({x} {y - 14}) scale(.77)" stroke="{color}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none">{body}</g>'
+    cols = 3 if mobile else 6
+    for i, (num, caption) in enumerate(values):
+        x = round(pad + (i % cols + 0.5) * (w - pad * 2) / cols, 1)
+        y = 37 + 60 * (i // cols)
+        body.append(
+            f'<g text-anchor="middle"><text x="{x}" y="{y}" font-size="17" font-weight="610">{num}</text>'
+            f'<text x="{x}" y="{y + 21}" font-size="13" class="hint">{caption}</text></g>'
         )
-        g.append(label(x + 25, y, caption, 13.4 if mobile else 13.8, "#C9DDDE", 530))
-    return "".join(g)
+    return "".join(body) + "</svg>\n"
 
 
 def summary(data):
@@ -583,7 +574,9 @@ def update_cards(badges, order, changes):
                 if len(titles) != 1:
                     raise ValueError(f"Expected one title in {p.name}")
                 title = with_stars(titles[0], count, key, language)
-                svg = svg.replace("<title>" + titles[0] + "</title>", "<title>" + title + "</title>")
+                svg = svg.replace(
+                    "<title>" + titles[0] + "</title>", "<title>" + title + "</title>"
+                )
                 ET.fromstring(svg)
                 changes[p] = svg
 
@@ -643,11 +636,16 @@ def update(v):
             raise ValueError("Description missing")
         ET.fromstring(content)
         changes[p] = content
+        sheet = ROOT / "assets" / ("activity-compact.svg" if narrow else "activity.svg")
+        changes[sheet] = activity(v, narrow)
+        ET.fromstring(changes[sheet])
     for p in [ROOT / "README.md", ROOT / "README.zh-CN.md"]:
         old = p.read_text(encoding="utf-8")
         a = summary_zh(v) if "zh-CN" in p.name else summary(v)
         content, n = re.subn(
-            r'(<img src="\./assets/desk\.svg" alt="[^"]+? — )[^"]+(">)', r"\g<1>" + a + r"\g<2>", old
+            r'(<img src="\./assets/desk\.svg" alt="[^"]+? — )[^"]+(">)',
+            r"\g<1>" + a + r"\g<2>",
+            old,
         )
         if n != 1:
             raise ValueError("Header alt text missing")
