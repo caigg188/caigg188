@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(max-width: 678px), (min-width: 768px) and (max-width: 1020px)" srcset="./assets/desk-compact.svg"><img src="./assets/desk.svg" alt="JackyCC · AI-native full-stack engineer · Codex + DSH · Technology improves lives. Technology changes the world. — 1,455 stars · 85 forks · 65 releases · 69 merged public PRs · 1.12M lines of code · 930 release downloads · 1,372 contributions over 52 weeks through 2026-12-28 · 155 active days · longest streak of 18 days · most contributions on Saturdays · Pixel cat AGENT"></picture>
+  <picture><source media="(max-width: 678px), (min-width: 768px) and (max-width: 1020px)" srcset="./assets/desk-compact.svg"><img src="./assets/desk.svg" alt="JackyCC · AI-native full-stack engineer · Codex + DSH · Technology improves lives. Technology changes the world. — 1,455 stars · 85 forks · 65 releases · 73 merged public PRs · 1.12M lines of code · 932 release downloads · 1,372 contributions over 52 weeks through 2026-12-28 · 155 active days · longest streak of 18 days · most contributions on Saturdays · Pixel cat AGENT"></picture>
 </p>
 
 <p align="right">
