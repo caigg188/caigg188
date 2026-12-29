@@ -27,16 +27,87 @@ PROJECTS = {
     "book": "littleLBook",
     "vback": "vback",
 }
-MODES = ("AGENT", "SHIPPED", "ON FIRE", "CHILL")
+MODES = ("AGENT", "SHIPPED", "ON FIRE", "CHILL", "NIGHT OWL", "STARSTRUCK", "CELEBRATE")
 LOCAL = dt.timezone(dt.timedelta(hours=8))
 
 
-def cat_mode(now, latest, current_run):
-    """Use public stable releases and the streak ending on the last complete UTC day."""
+def star_level(count):
+    """Report milestones at 10, 25, 50, 100, 250, 500 and then every 500 stars."""
+    if count >= 500:
+        return count // 500 * 500
+    return max(n for n in (0, 10, 25, 50, 100, 250) if n <= count)
+
+
+def milestones(now, badges, total, previous):
+    """Only public thresholds and the expiration of the current scene are stored."""
+    ranked(badges)
+    levels = {k: star_level(number(v)) for k, v in badges.items() if k != "store"}
+    current = number(total) // 250 * 250
+    # A missing project has no previous sample. Seed its baseline silently.
+    past = previous.get("stars", {})
+    peaks = {k: max(v, number(past.get(k, v))) for k, v in levels.items()}
+    prev_total = number(previous.get("contributions", current))
+    result = {"stars": peaks, "contributions": max(current, prev_total)}
+    mode = None
+    if any(lvl > past.get(k, lvl) for k, lvl in levels.items()):
+        mode = "STARSTRUCK"
+    elif current > prev_total:
+        mode = "CELEBRATE"
+    if mode:
+        result["scene"] = {
+            "mode": mode,
+            "until": (now + dt.timedelta(hours=24)).isoformat(timespec="seconds"),
+        }
+    elif "scene" in previous:
+        scene = previous["scene"]
+        if scene["mode"] not in ("STARSTRUCK", "CELEBRATE"):
+            raise ValueError("Invalid milestone")
+        end = dt.datetime.fromisoformat(scene["until"])
+        if now < end:
+            result["scene"] = {"mode": scene["mode"], "until": end.isoformat(timespec="seconds")}
+    return result
+
+
+def night_push(now, events):
+    """Only consider the owner's own public pushes, excluding the profile updater."""
+    for event in events:
+        if (
+            event.get("type") != "PushEvent"
+            or event.get("public") is not True
+            or event.get("actor", {}).get("login", "").casefold() != OWNER.casefold()
+            or not event.get("repo", {}).get("name")
+            or event.get("repo", {}).get("name", "").casefold() == f"{OWNER}/{OWNER}".casefold()
+        ):
+            continue
+        stamp = dt.datetime.fromisoformat(event["created_at"].replace("Z", "+00:00"))
+        if (
+            dt.timedelta(0) <= now - stamp < dt.timedelta(hours=6)
+            and stamp.astimezone(LOCAL).hour < 6
+        ):
+            return True
+    return False
+
+
+def active_at_night(now):
+    if now.astimezone(LOCAL).hour >= 12:
+        return False
+    try:
+        return night_push(now, api(f"users/{OWNER}/events/public?per_page=100"))
+    except (subprocess.SubprocessError, KeyError, AttributeError, TypeError, ValueError):
+        print("Public event feed unavailable. Skipping night scene.")
+        return False
+
+
+def cat_mode(now, latest, current_run, scene=None, late=False):
+    """Use real public activity. Milestone scenes take precedence for one day."""
     if now.tzinfo is None:
         raise ValueError("Expected timezone-aware clock")
+    if scene:
+        return scene["mode"]
     if latest is not None and dt.timedelta(0) <= now - latest < dt.timedelta(hours=48):
         return "SHIPPED"
+    if late:
+        return "NIGHT OWL"
     if current_run > 7:
         return "ON FIRE"
     if now.astimezone(LOCAL).weekday() >= 5:
@@ -248,6 +319,15 @@ def runner_calendar(today):
     return window(counts, today)
 
 
+def choose_scene(now, grid, projects):
+    previous = json.loads((ROOT / "tools/milestones.json").read_text(encoding="utf-8"))
+    record = milestones(now, projects["badges"], sum(grid["weeks"]), previous)
+    stamp = projects["release_at"]
+    latest = dt.datetime.fromisoformat(stamp) if stamp else None
+    mode = cat_mode(now, latest, grid["current_run"], record.get("scene"), active_at_night(now))
+    return {**grid, **projects, "mode": mode, "milestones": record, "lines": line_total()}
+
+
 def collect():
     now = dt.datetime.now(dt.timezone.utc)
     today = now.date()
@@ -262,11 +342,7 @@ def collect():
             raise
         print("Public calendar unavailable. Trying the built-in workflow token.")
         grid = runner_calendar(today)
-    projects = public_metrics(now)
-    stamp = projects["release_at"]
-    latest = dt.datetime.fromisoformat(stamp) if stamp else None
-    state = cat_mode(now, latest, grid["current_run"])
-    return {**grid, **projects, "mode": state, "lines": line_total()}
+    return choose_scene(now, grid, public_metrics(now))
 
 
 SYMBOLS = {
@@ -495,7 +571,7 @@ def with_stars(original, count, key, language):
 
 
 def update_cards(badges, order, changes):
-    for index, key in enumerate(order):
+    for key in order:
         count = badges[key]
         for language in ("en", "zh"):
             note = ("同仓" if language == "zh" else "shared") if key == "store" else ""
@@ -503,12 +579,6 @@ def update_cards(badges, order, changes):
                 p = ROOT / "assets" / f"{key}-{language}{suffix}.svg"
                 original = p.read_text(encoding="utf-8")
                 svg = replace_part(original, "stars", star_badge(count, bool(suffix), note))
-                # Keep dividers on the first three rows as cards move.
-                line = ""
-                if index < len(order) - 2:
-                    end = 330 if suffix else 383
-                    line = f'<path d="M10 102H{end}" fill="none" stroke="currentColor" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" class="line" opacity=".78"/>'
-                svg = replace_part(svg, "divider", line)
                 titles = re.findall(r"<title>([^<]*)</title>", svg)
                 if len(titles) != 1:
                     raise ValueError(f"Expected one title in {p.name}")
@@ -523,7 +593,7 @@ def reorder_cards(content, language, badges, order):
     lines = content.splitlines(keepends=True)
     cards = {}
     positions = []
-    pattern = rf'<img src="\./assets/([a-z]+)-{language}\.svg" alt="([^"]+)">'
+    pattern = rf'<img (?:width="75%" )?src="\./assets/([a-z]+)-{language}\.svg" alt="([^"]+)">'
     for pos, line in enumerate(lines):
         match = re.search(pattern, line)
         if not match or match[1] not in PROJECTS:
@@ -531,17 +601,22 @@ def reorder_cards(content, language, badges, order):
         key = match[1]
         if (
             key in cards
-            or line.count("<a ") != 1
-            or not line.strip().endswith("</picture></a>")
+            or line.count("<a ") != (2 if key in ("ldstatuspro", "store", "harbor") else 1)
+            or not line.strip().endswith("</picture></a></kbd>")
             or f'srcset="./assets/{key}-{language}-m.svg"' not in line
         ):
             raise ValueError("Invalid or repeated project card")
         alt = with_stars(match[2], badges[key], key, language)
         cards[key] = line[: match.start(2)] + alt + line[match.end(2) :]
         positions.append(pos)
-    if set(cards) != set(order) or positions[-1] - positions[0] + 1 != len(order):
+    if set(cards) != set(order):
         raise ValueError("Expected one complete group of project cards")
-    lines[positions[0] : positions[-1] + 1] = [cards[k] for k in order]
+    for i, pos in enumerate(positions):
+        if i:
+            expected = "&ensp;" if i % 2 else '</p>\n\n<p align="center">'
+            if "".join(lines[positions[i - 1] + 1 : pos]).strip() != expected:
+                raise ValueError("Unexpected content between project cards")
+        lines[pos] = cards[order[i]]
     return "".join(lines)
 
 
@@ -549,6 +624,9 @@ def update(v):
     if v["mode"] not in MODES:
         raise ValueError("Invalid pixel cat mode")
     changes = {}
+    changes[ROOT / "tools/milestones.json"] = (
+        json.dumps(v["milestones"], indent=2, sort_keys=True) + "\n"
+    )
     order = ranked(v["badges"])
     update_cards(v["badges"], order, changes)
     for narrow in [False, True]:
@@ -556,7 +634,7 @@ def update(v):
         old = p.read_text(encoding="utf-8")
         content = replace_part(old, "stats", stats(v, narrow))
         content, n = re.subn(
-            r'data-cat="(?:AGENT|SHIPPED|ON FIRE|CHILL)"', f'data-cat="{v["mode"]}"', content
+            r'data-cat="(?:' + "|".join(MODES) + ')"', f'data-cat="{v["mode"]}"', content
         )
         if n != 1:
             raise ValueError("Missing or duplicate pixel cat")
