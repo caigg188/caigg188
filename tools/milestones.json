@@ -1,8 +1,12 @@
 {
   "contributions": 1250,
+  "scene": {
+    "mode": "STARSTRUCK",
+    "until": "2026-12-31T15:07:01+00:00"
+  },
   "stars": {
     "book": 50,
-    "harbor": 25,
+    "harbor": 50,
     "ldstatuspro": 1000,
     "pavilo": 0,
     "signal": 0,

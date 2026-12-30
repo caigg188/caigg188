@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(max-width: 678px), (min-width: 768px) and (max-width: 1020px)" srcset="./assets/desk-compact.svg"><img src="./assets/desk.svg" alt="JackyCC · AI Native 独立全栈开发者 · Codex + DSH · Technology improves lives. Technology changes the world. — 1,457 Stars · 86 Forks · 66 次发布 · 75 个公开 PR 已合并 · 1.12M 行代码 · 942 次下载 · 截至 2026-12-29 的 52 周贡献 1,380 次 · 活跃 155 天 · 最长连续贡献 18 天 · 周六贡献最多 · 像素猫 SHIPPED"></picture>
+  <picture><source media="(max-width: 678px), (min-width: 768px) and (max-width: 1020px)" srcset="./assets/desk-compact.svg"><img src="./assets/desk.svg" alt="JackyCC · AI Native 独立全栈开发者 · Codex + DSH · Technology improves lives. Technology changes the world. — 1,459 Stars · 87 Forks · 66 次发布 · 75 个公开 PR 已合并 · 1.12M 行代码 · 948 次下载 · 截至 2026-12-29 的 52 周贡献 1,380 次 · 活跃 155 天 · 最长连续贡献 18 天 · 周六贡献最多 · 像素猫 STARSTRUCK"></picture>
 </p>
 
 <p align="right">
@@ -16,7 +16,7 @@
 <p align="center">
   <kbd><a href="https://github.com/caigg188/littleLBook" title="查看 小L书 源码 · GitHub"><picture><source media="(min-width: 1184px) and (max-width: 1288px), (max-width: 513px), (min-width: 768px) and (max-width: 802px)" srcset="./assets/book-zh-m.svg"><img src="./assets/book-zh.svg" alt="小L书 · 把 LinuxDo 变成图文瀑布流，有图自动提取封面，无图生成字卡。 · ★ 55"></picture></a></kbd>
 &ensp;
-  <kbd><a href="https://batteryharbor.cai2ai.com/" title="访问 BatteryHarbor 官网"><picture><source media="(min-width: 1184px) and (max-width: 1288px), (max-width: 513px), (min-width: 768px) and (max-width: 802px)" srcset="./assets/harbor-zh-web-m.svg"><img width="25%" src="./assets/harbor-zh-web.svg" alt="访问 BatteryHarbor 官网"></picture></a><a href="https://github.com/caigg188/batteryharbor" title="查看 BatteryHarbor 源码 · GitHub"><picture><source media="(min-width: 1184px) and (max-width: 1288px), (max-width: 513px), (min-width: 768px) and (max-width: 802px)" srcset="./assets/harbor-zh-m.svg"><img width="75%" src="./assets/harbor-zh.svg" alt="BatteryHarbor · 在 Mac 上一眼看全外设电量，支持低电量提醒和续航预估。 · ★ 48"></picture></a></kbd>
+  <kbd><a href="https://batteryharbor.cai2ai.com/" title="访问 BatteryHarbor 官网"><picture><source media="(min-width: 1184px) and (max-width: 1288px), (max-width: 513px), (min-width: 768px) and (max-width: 802px)" srcset="./assets/harbor-zh-web-m.svg"><img width="25%" src="./assets/harbor-zh-web.svg" alt="访问 BatteryHarbor 官网"></picture></a><a href="https://github.com/caigg188/batteryharbor" title="查看 BatteryHarbor 源码 · GitHub"><picture><source media="(min-width: 1184px) and (max-width: 1288px), (max-width: 513px), (min-width: 768px) and (max-width: 802px)" srcset="./assets/harbor-zh-m.svg"><img width="75%" src="./assets/harbor-zh.svg" alt="BatteryHarbor · 在 Mac 上一眼看全外设电量，支持低电量提醒和续航预估。 · ★ 50"></picture></a></kbd>
 </p>
 
 <p align="center">
