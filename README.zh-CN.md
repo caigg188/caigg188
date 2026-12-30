@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(max-width: 678px), (min-width: 768px) and (max-width: 1020px)" srcset="./assets/desk-compact.svg"><img src="./assets/desk.svg" alt="JackyCC · AI Native 独立全栈开发者 · Codex + DSH · Technology improves lives. Technology changes the world. — 1,455 Stars · 85 Forks · 65 次发布 · 73 个公开 PR 已合并 · 1.12M 行代码 · 932 次下载 · 截至 2026-12-28 的 52 周贡献 1,372 次 · 活跃 155 天 · 最长连续贡献 18 天 · 周六贡献最多 · 像素猫 AGENT"></picture>
+  <picture><source media="(max-width: 678px), (min-width: 768px) and (max-width: 1020px)" srcset="./assets/desk-compact.svg"><img src="./assets/desk.svg" alt="JackyCC · AI Native 独立全栈开发者 · Codex + DSH · Technology improves lives. Technology changes the world. — 1,455 Stars · 85 Forks · 66 次发布 · 74 个公开 PR 已合并 · 1.12M 行代码 · 938 次下载 · 截至 2026-12-29 的 52 周贡献 1,380 次 · 活跃 155 天 · 最长连续贡献 18 天 · 周六贡献最多 · 像素猫 SHIPPED"></picture>
 </p>
 
 <p align="right">
